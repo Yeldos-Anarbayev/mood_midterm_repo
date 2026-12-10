@@ -1,7 +1,7 @@
 # MSITM 5134 (Management of Organizational Data) — Midterm & Endterm II Project
 
 **Project Theme:** Java Source Code Vulnerability Detection  
-**GitHub Repository (Team 2):** [https://github.com/Tasik1/kbtu-mood-midterm-team2](https://github.com/Tasik1/kbtu-mood-midterm-team2)  
+**GitHub Repository (Team 2):** [https://github.com/Yeldos-Anarbayev/mood_midterm_repo](https://github.com/Yeldos-Anarbayev/mood_midterm_repo)  
 **Public Dataset URL:** [https://github.com/rmusab/vul-llm-finetune](https://github.com/rmusab/vul-llm-finetune) (Shestov et al., *IEEE Access*, 2025, DOI: `10.1109/ACCESS.2025.3546700`)
 
 ---
@@ -10,10 +10,11 @@
 
 ### Team & Project Context
 - **Endterm II Group 9 Team (Team 2):**
-  1. **Bidaishiev Shyntas** (`25MD0291`) — Team Lead & Data Architecture
-  2. **Ibragim Anzir** (`25MD0311`) — Lead AI & Adaptive Controller Engineering
-  3. **Ardak Aruzhan** (`25MD0308`) — Data Governance & Zero-Leakage Auditing
-  4. **Amanbayev Farkhad** (`25MD0304`) — Evaluation, Cost Analysis & Documentation
+  1. **Shyntas Bidaishiev** (`25MD0291`) — Data Architecture & Pipeline
+  2. **Didar Auyesbay** (`25MD0303`) — Governance & Warehouse
+  3. **Ibragim Anzir** (`25MD0311`) — AI & Adaptive Controller
+  4. **Namazbek Bekzhanov** (`25MD0317`) — Modeling & Cost Evaluation
+  5. **Yeldos Anarbayev** (`25MD0316`) — ETL & Verification
 - **Instructor:** Prof. Nazgul T. Seralina (KBTU, MSITM 5134)
 - **Codebase Lineage:** Extends the Group 5 Midterm I repository (`group5_plbart_pipeline.py`) by fixing its missing validation split and test-label leakage (lines 365–369, 415–439), introducing a leakage-free PyTorch `WeightedVulnerabilityMLP` (`pos_weight=6.0`, 264-D train-fitted TF-IDF+SVD+structural features), and adding a validation-calibrated **MAPE-K** delayed-feedback threshold controller under pre-test risk weights $C_{FN}=10.0, C_{FP}=1.0$.
 

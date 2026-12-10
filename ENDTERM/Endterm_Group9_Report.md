@@ -1,9 +1,9 @@
 # MSITM 5134 Endterm II — Group 9: Class Imbalance and Cost-Sensitive Decisions for Java Vulnerability Detection
 
-**Team 2:** Bidaishiev Shyntas (`25MD0291`), Ibragim Anzir (`25MD0311`), Ardak Aruzhan (`25MD0308`), Amanbayev Farkhad (`25MD0304`)  
+**Team 2:** Shyntas Bidaishiev (`25MD0291`), Didar Auyesbay (`25MD0303`), Ibragim Anzir (`25MD0311`), Namazbek Bekzhanov (`25MD0317`), Yeldos Anarbayev (`25MD0316`)  
 **Course:** MSITM 5134 Management of Organizational Data (Fall 2026) | **Instructor:** Prof. Nazgul T. Seralina  
 **Codebase Context:** Extending the Midterm Group 5 repository (`group5_plbart_pipeline.py`) under Endterm II **Group 9**  
-**Repository:** [https://github.com/Tasik1/kbtu-mood-midterm-team2](https://github.com/Tasik1/kbtu-mood-midterm-team2) | **Dataset:** [https://github.com/rmusab/vul-llm-finetune](https://github.com/rmusab/vul-llm-finetune)
+**Repository:** [https://github.com/Yeldos-Anarbayev/mood_midterm_repo](https://github.com/Yeldos-Anarbayev/mood_midterm_repo) | **Dataset:** [https://github.com/rmusab/vul-llm-finetune](https://github.com/rmusab/vul-llm-finetune)
 
 ---
 
