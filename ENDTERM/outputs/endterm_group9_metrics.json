@@ -1,0 +1,312 @@
+{
+  "experiment": "MSITM 5134 Endterm II \u2014 Group 9: Class Imbalance and Cost-Sensitive Decisions",
+  "generated_at_utc": "2026-12-10T15:41:50.899136+00:00",
+  "dataset_version": "vul-llm-finetune-v1.0-endterm-group9",
+  "manifest_sha256": "8b85fa4569be9df193e4cb751de2bd6d20e2bf070674a59f12b7f82992f8fb38",
+  "seed": 42,
+  "preprocessing": {
+    "fit_split": "train_only",
+    "n_train": 13199,
+    "n_val": 5125,
+    "n_test": 4572,
+    "feature_dim": 264,
+    "svd_components": 256,
+    "structural_features": 8,
+    "zero_test_label_leakage": true
+  },
+  "training_info": {
+    "logreg_train_sec": 0.081,
+    "mlp_train_sec": 6.699,
+    "mlp_selection": {
+      "best_epoch": 2,
+      "best_val_pr_auc": 0.151877,
+      "pos_weight": 6.0,
+      "epochs": 30
+    }
+  },
+  "validation_summary": {
+    "logreg_val_roc_auc": 0.8276,
+    "logreg_val_pr_auc": 0.1104,
+    "mlp_val_roc_auc": 0.8425,
+    "mlp_val_pr_auc": 0.1519,
+    "lookup_thresholds": {
+      "low": 0.52,
+      "medium": 0.21,
+      "high": 0.12
+    }
+  },
+  "full_held_out_test": {
+    "metrics_by_policy": {
+      "Corrected Baseline (Weighted LogReg, t=0.50)": {
+        "n_samples": 4572,
+        "n_positive": 119,
+        "prevalence": 0.026028,
+        "threshold": 0.5,
+        "accuracy": 0.9409,
+        "precision": 0.1968,
+        "recall": 0.4118,
+        "minority_recall": 0.4118,
+        "macro_f1": 0.6178,
+        "binary_f1": 0.2663,
+        "pr_auc": 0.1747,
+        "roc_auc": 0.8527,
+        "inference_latency_ms": 1.076,
+        "tp": 49,
+        "fp": 200,
+        "fn": 70,
+        "tn": 4253,
+        "decision_cost": 900.0,
+        "cost_per_sample": 0.19685
+      },
+      "New Method Alone (Weighted MLP, fixed t=0.50)": {
+        "n_samples": 4572,
+        "n_positive": 119,
+        "prevalence": 0.026028,
+        "threshold": 0.5,
+        "accuracy": 0.8679,
+        "precision": 0.124,
+        "recall": 0.6723,
+        "minority_recall": 0.6723,
+        "macro_f1": 0.5687,
+        "binary_f1": 0.2094,
+        "pr_auc": 0.1766,
+        "roc_auc": 0.8552,
+        "inference_latency_ms": 2.85,
+        "tp": 80,
+        "fp": 565,
+        "fn": 39,
+        "tn": 3888,
+        "decision_cost": 955.0,
+        "cost_per_sample": 0.20888
+      },
+      "Cost-Sensitive Static (Weighted MLP, val-optimal t*_low)": {
+        "n_samples": 4572,
+        "n_positive": 119,
+        "prevalence": 0.026028,
+        "threshold": 0.52,
+        "accuracy": 0.8828,
+        "precision": 0.1257,
+        "recall": 0.5882,
+        "minority_recall": 0.5882,
+        "macro_f1": 0.5719,
+        "binary_f1": 0.2071,
+        "pr_auc": 0.1766,
+        "roc_auc": 0.8552,
+        "inference_latency_ms": 2.85,
+        "tp": 70,
+        "fp": 487,
+        "fn": 49,
+        "tn": 3966,
+        "decision_cost": 977.0,
+        "cost_per_sample": 0.213692
+      }
+    },
+    "quantitative_improvements": {
+      "new_mlp_t050_vs_baseline_logreg": {
+        "abs_f1_improvement_pp": -4.91,
+        "rel_f1_improvement_pct": -7.95,
+        "missed_defect_reduction_pct": 44.29,
+        "decision_cost_reduction_pct": -6.11,
+        "latency_reduction_pct": -164.87
+      },
+      "cost_sensitive_mlp_vs_baseline_logreg": {
+        "abs_f1_improvement_pp": -4.59,
+        "rel_f1_improvement_pct": -7.43,
+        "missed_defect_reduction_pct": 30.0,
+        "decision_cost_reduction_pct": -8.56,
+        "latency_reduction_pct": -164.87
+      }
+    }
+  },
+  "prevalence_shift_replay": {
+    "batches": [
+      {
+        "batch_id": 1,
+        "regime_name": "B1_low_baseline",
+        "prevalence_band": "low",
+        "n_samples": 925,
+        "n_pos": 25,
+        "n_neg": 900,
+        "actual_prevalence": 0.027027,
+        "disjoint_from_prior_batches": true
+      },
+      {
+        "batch_id": 2,
+        "regime_name": "B2_high_surge_onset",
+        "prevalence_band": "high",
+        "n_samples": 52,
+        "n_pos": 24,
+        "n_neg": 28,
+        "actual_prevalence": 0.461538,
+        "disjoint_from_prior_batches": true
+      },
+      {
+        "batch_id": 3,
+        "regime_name": "B3_high_sustained",
+        "prevalence_band": "high",
+        "n_samples": 52,
+        "n_pos": 24,
+        "n_neg": 28,
+        "actual_prevalence": 0.461538,
+        "disjoint_from_prior_batches": true
+      },
+      {
+        "batch_id": 4,
+        "regime_name": "B4_medium_shift_onset",
+        "prevalence_band": "medium",
+        "n_samples": 153,
+        "n_pos": 23,
+        "n_neg": 130,
+        "actual_prevalence": 0.150327,
+        "disjoint_from_prior_batches": true
+      },
+      {
+        "batch_id": 5,
+        "regime_name": "B5_medium_sustained",
+        "prevalence_band": "medium",
+        "n_samples": 153,
+        "n_pos": 23,
+        "n_neg": 130,
+        "actual_prevalence": 0.150327,
+        "disjoint_from_prior_batches": true
+      }
+    ],
+    "aggregate_metrics_by_policy": {
+      "Corrected Baseline (Weighted LogReg, t=0.50)": {
+        "batch_id": "ALL",
+        "regime_name": "aggregate_5_batches",
+        "prevalence_band": "mixed_shift",
+        "policy": "Corrected Baseline (Weighted LogReg, t=0.50)",
+        "n_samples": 1335,
+        "n_positive": 119,
+        "prevalence": 0.089139,
+        "threshold": 0.5,
+        "accuracy": 0.9034,
+        "precision": 0.4537,
+        "recall": 0.4118,
+        "minority_recall": 0.4118,
+        "macro_f1": 0.6895,
+        "binary_f1": 0.4317,
+        "pr_auc": 0.3951,
+        "roc_auc": 0.8533,
+        "inference_latency_ms": 1.177,
+        "tp": 49,
+        "fp": 59,
+        "fn": 70,
+        "tn": 1157,
+        "decision_cost": 759.0,
+        "cost_per_sample": 0.568539
+      },
+      "New Method Alone (Weighted MLP, fixed t=0.50)": {
+        "batch_id": "ALL",
+        "regime_name": "aggregate_5_batches",
+        "prevalence_band": "mixed_shift",
+        "policy": "New Method Alone (Weighted MLP, fixed t=0.50)",
+        "n_samples": 1335,
+        "n_positive": 119,
+        "prevalence": 0.089139,
+        "threshold": 0.5,
+        "accuracy": 0.8614,
+        "precision": 0.354,
+        "recall": 0.6723,
+        "minority_recall": 0.6723,
+        "macro_f1": 0.6921,
+        "binary_f1": 0.4638,
+        "pr_auc": 0.3935,
+        "roc_auc": 0.8554,
+        "inference_latency_ms": 5.166,
+        "tp": 80,
+        "fp": 146,
+        "fn": 39,
+        "tn": 1070,
+        "decision_cost": 536.0,
+        "cost_per_sample": 0.401498
+      },
+      "Static Cost-Sensitive (Weighted MLP, fixed t*_low)": {
+        "batch_id": "ALL",
+        "regime_name": "aggregate_5_batches",
+        "prevalence_band": "mixed_shift",
+        "policy": "Static Cost-Sensitive (Weighted MLP, fixed t*_low)",
+        "n_samples": 1335,
+        "n_positive": 119,
+        "prevalence": 0.089139,
+        "threshold": 0.52,
+        "accuracy": 0.8667,
+        "precision": 0.3518,
+        "recall": 0.5882,
+        "minority_recall": 0.5882,
+        "macro_f1": 0.6823,
+        "binary_f1": 0.4403,
+        "pr_auc": 0.3935,
+        "roc_auc": 0.8554,
+        "inference_latency_ms": 5.166,
+        "tp": 70,
+        "fp": 129,
+        "fn": 49,
+        "tn": 1087,
+        "decision_cost": 619.0,
+        "cost_per_sample": 0.46367
+      },
+      "Adaptive Cost-Sensitive (Weighted MLP + MAPE-K)": {
+        "batch_id": "ALL",
+        "regime_name": "aggregate_5_batches",
+        "prevalence_band": "mixed_shift",
+        "policy": "Adaptive Cost-Sensitive (Weighted MLP + MAPE-K)",
+        "n_samples": 1335,
+        "n_positive": 119,
+        "prevalence": 0.089139,
+        "threshold": "adaptive",
+        "accuracy": 0.773,
+        "precision": 0.2629,
+        "recall": 0.8571,
+        "minority_recall": 0.8571,
+        "macro_f1": 0.6311,
+        "binary_f1": 0.4024,
+        "pr_auc": 0.3935,
+        "roc_auc": 0.8554,
+        "inference_latency_ms": 5.188,
+        "tp": 102,
+        "fp": 286,
+        "fn": 17,
+        "tn": 930,
+        "decision_cost": 456.0,
+        "cost_per_sample": 0.341573
+      }
+    },
+    "quantitative_improvements": {
+      "adaptive_vs_baseline_logreg": {
+        "abs_f1_improvement_pp": -5.84,
+        "rel_f1_improvement_pct": -8.47,
+        "missed_defect_reduction_pct": 75.71,
+        "decision_cost_reduction_pct": 39.92,
+        "latency_reduction_pct": -340.78
+      },
+      "adaptive_vs_new_mlp_fixed_050": {
+        "abs_f1_improvement_pp": -6.1,
+        "rel_f1_improvement_pct": -8.81,
+        "missed_defect_reduction_pct": 56.41,
+        "decision_cost_reduction_pct": 14.93,
+        "latency_reduction_pct": -0.43
+      },
+      "adaptive_vs_static_val_optimal": {
+        "abs_f1_improvement_pp": -5.12,
+        "rel_f1_improvement_pct": -7.5,
+        "missed_defect_reduction_pct": 65.31,
+        "decision_cost_reduction_pct": 26.33,
+        "latency_reduction_pct": -0.43
+      }
+    },
+    "n_adaptation_events": 2
+  },
+  "artifacts": {
+    "validation_lookup_json": "C:\\SHYNTAS\\KBTU Masters\\2nd year\\kbtu-anti\\endterm\\mood_midterm_repo\\ENDTERM\\outputs\\endterm_validation_lookup.json",
+    "adaptation_log_json": "C:\\SHYNTAS\\KBTU Masters\\2nd year\\kbtu-anti\\endterm\\mood_midterm_repo\\ENDTERM\\outputs\\endterm_adaptation_log.json",
+    "batch_comparison_csv": "C:\\SHYNTAS\\KBTU Masters\\2nd year\\kbtu-anti\\endterm\\mood_midterm_repo\\ENDTERM\\outputs\\endterm_batch_comparison.csv",
+    "figures": [
+      "C:\\SHYNTAS\\KBTU Masters\\2nd year\\kbtu-anti\\endterm\\mood_midterm_repo\\ENDTERM\\figures\\fig_endterm1_cost_thresholds.png",
+      "C:\\SHYNTAS\\KBTU Masters\\2nd year\\kbtu-anti\\endterm\\mood_midterm_repo\\ENDTERM\\figures\\fig_endterm2_model_pr_roc.png",
+      "C:\\SHYNTAS\\KBTU Masters\\2nd year\\kbtu-anti\\endterm\\mood_midterm_repo\\ENDTERM\\figures\\fig_endterm3_adaptive_batch_replay.png",
+      "C:\\SHYNTAS\\KBTU Masters\\2nd year\\kbtu-anti\\endterm\\mood_midterm_repo\\ENDTERM\\figures\\fig_endterm4_confusion_cost_tradeoff.png"
+    ]
+  }
+}

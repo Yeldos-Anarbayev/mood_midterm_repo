@@ -1,0 +1,346 @@
+{
+  "dataset_name": "Shestov et al. (2025) Java Vulnerability Detection \u2014 Endterm II Group 9 Governed Corpus",
+  "project": "MSITM 5134 Endterm II \u2014 Group 9: Class Imbalance and Cost-Sensitive Decisions",
+  "version": "vul-llm-finetune-v1.0-endterm-group9",
+  "generated_at_utc": "2026-12-10T15:41:09.557696+00:00",
+  "public_dataset_url": "https://github.com/rmusab/vul-llm-finetune",
+  "reference_citation": "Shestov, A., Levichev, R., Mussabayev, R., Maslov, E., Zadorozhny, P., Cheshkov, A., Mussabayev, R., Toleu, A., Tolegen, G., & Krassovitskiy, A. (2025). Finetuning Large Language Models for Vulnerability Detection. IEEE Access, 13, 1-14. https://doi.org/10.1109/ACCESS.2025.3546700",
+  "license_note": "Public academic benchmark from https://github.com/rmusab/vul-llm-finetune (derived from open-source Java repositories / CVEfixes commit histories and MITRE CWE taxonomy). Used strictly for academic research and reproducibility in MSITM 5134; see upstream repository for full license terms.",
+  "primary_regime": "X1_with_P3",
+  "source_checksums": {
+    "X1_with_P3": {
+      "train.jsonl": {
+        "path": "C:\\SHYNTAS\\KBTU Masters\\2nd year\\kbtu-anti\\lab3\\data\\with_p3\\train.jsonl",
+        "sha256": "9420850dbb55d850fed9d367fde7bf90d604c0877a25abedecd078e47641bbf7",
+        "size_bytes": 22327288
+      },
+      "valid.jsonl": {
+        "path": "C:\\SHYNTAS\\KBTU Masters\\2nd year\\kbtu-anti\\lab3\\data\\with_p3\\valid.jsonl",
+        "sha256": "1f209e0bd7c82e9b6a006055b04ea3f7ee7f2ca074b46090e21410d465e09417",
+        "size_bytes": 7596331
+      },
+      "test.jsonl": {
+        "path": "C:\\SHYNTAS\\KBTU Masters\\2nd year\\kbtu-anti\\lab3\\data\\with_p3\\test.jsonl",
+        "sha256": "76258098f9f0036daf00184b073502d3d161b322865220b4914e134e940b7895",
+        "size_bytes": 8610477
+      }
+    },
+    "X1_without_P3": {
+      "train.jsonl": {
+        "path": "C:\\SHYNTAS\\KBTU Masters\\2nd year\\kbtu-anti\\lab3\\data\\without_p3\\train.jsonl",
+        "sha256": "5e7ee29f3014468b0ffbaf3e3186c7e150b04ed7e40a2dce01cd58bb296b354c",
+        "size_bytes": 3947327
+      },
+      "valid.jsonl": {
+        "path": "C:\\SHYNTAS\\KBTU Masters\\2nd year\\kbtu-anti\\lab3\\data\\without_p3\\valid.jsonl",
+        "sha256": "2fb274ee086cff88633d2b787c3b6deabdd2f96f0a79ceb566be4b0229c7668a",
+        "size_bytes": 1248526
+      },
+      "test.jsonl": {
+        "path": "C:\\SHYNTAS\\KBTU Masters\\2nd year\\kbtu-anti\\lab3\\data\\without_p3\\test.jsonl",
+        "sha256": "9000c317f9ebf9c32c606b24e7c34dbcb67fa38049a46fc9e96e0c5892a1f8fe",
+        "size_bytes": 1188938
+      }
+    },
+    "cwe_reference.csv": {
+      "path": "C:\\SHYNTAS\\KBTU Masters\\2nd year\\kbtu-anti\\lab4\\data\\cwe_reference.csv",
+      "sha256": "987896f9399e277efb5623c63fc8d40435b8bc138ca9af4619a44a8477069cdd",
+      "size_bytes": 3034
+    }
+  },
+  "regimes": [
+    {
+      "variant_id": "X1_with_P3",
+      "variant_name": "Imbalanced Full Benchmark (P1+P2+P3, Primary Group 9 Corpus)",
+      "sha256_checksum": "6f31b21454c9b9ec9b2114692a78e67c6cdb3cf0bcb1395aa61b08001cd761b0",
+      "total_raw_rows": 22954,
+      "total_clean_rows": 22896,
+      "positive_rows": 644,
+      "prevalence": 0.028127
+    },
+    {
+      "variant_id": "X1_without_P3",
+      "variant_name": "Balanced Commit-Pair Benchmark (P1+P2 Reference Metadata)",
+      "sha256_checksum": "97e15a142998721f97dd50d3de3a743c54039eed6844fad51a4c114fca2af5e3",
+      "total_raw_rows": 1334,
+      "total_clean_rows": 1333,
+      "positive_rows": 664,
+      "prevalence": 0.498125
+    }
+  ],
+  "preprocessing_and_dq_gate": {
+    "raw_rows_primary": 22954,
+    "quarantined_rows": 3,
+    "duplicates_removed_cross_split": 55,
+    "clean_rows_primary": 22896,
+    "deduplication_priority": "test > val > train (whitespace-normalized SHA-256)",
+    "rules": [
+      {
+        "rule_code": "DQ-01",
+        "rule_description": "Missing, invalid, or label-conflicting binary vulnerability target",
+        "affected_rows": 3,
+        "remediation_action": "Quarantined to isolated quarantined_samples table"
+      },
+      {
+        "rule_code": "DQ-02",
+        "rule_description": "Empty or truncated Java method body (< 10 characters)",
+        "affected_rows": 0,
+        "remediation_action": "Quarantined to isolated quarantined_samples table"
+      },
+      {
+        "rule_code": "DQ-03",
+        "rule_description": "Exact and whitespace-normalized duplicate code bodies across all splits",
+        "affected_rows": 55,
+        "remediation_action": "Deduplicated via whitespace-normalized SHA-256 (priority: test > val > train)"
+      },
+      {
+        "rule_code": "DQ-04",
+        "rule_description": "Cross-split commit_id leakage across train / val / test",
+        "affected_rows": 0,
+        "remediation_action": "Verified and enforced zero commit_id overlap across splits"
+      },
+      {
+        "rule_code": "DQ-05",
+        "rule_description": "Non-canonical split tags (valid -> val) and language standardization",
+        "affected_rows": 5131,
+        "remediation_action": "Standardized to {train, val, test} and Java"
+      },
+      {
+        "rule_code": "DQ-06",
+        "rule_description": "Unmapped/missing CWE identifiers (NVD-CWE-noinfo / NVD-CWE-Other)",
+        "affected_rows": 3201,
+        "remediation_action": "Mapped to canonical CWE-UNMAPPED and linked to cwe_catalog"
+      }
+    ]
+  },
+  "splits": {
+    "train": {
+      "n_samples": 13199,
+      "n_positive": 396,
+      "n_negative": 12803,
+      "positive_prevalence": 0.030002,
+      "unique_norm_hashes": 13199,
+      "unique_commits": 510,
+      "partition_counts": {
+        "P1": 396,
+        "P2": 396,
+        "P3": 12407
+      }
+    },
+    "val": {
+      "n_samples": 5125,
+      "n_positive": 129,
+      "n_negative": 4996,
+      "positive_prevalence": 0.025171,
+      "unique_norm_hashes": 5125,
+      "unique_commits": 171,
+      "partition_counts": {
+        "P1": 129,
+        "P2": 130,
+        "P3": 4866
+      }
+    },
+    "test": {
+      "n_samples": 4572,
+      "n_positive": 119,
+      "n_negative": 4453,
+      "positive_prevalence": 0.026028,
+      "unique_norm_hashes": 4572,
+      "unique_commits": 157,
+      "partition_counts": {
+        "P1": 119,
+        "P2": 121,
+        "P3": 4332
+      }
+    }
+  },
+  "zero_leakage_assertions": {
+    "all_zero_leakage_passed": true,
+    "within_split": {
+      "train": {
+        "rows": 13199,
+        "unique_hashes": 13199,
+        "unique_commits": 510
+      },
+      "val": {
+        "rows": 5125,
+        "unique_hashes": 5125,
+        "unique_commits": 171
+      },
+      "test": {
+        "rows": 4572,
+        "unique_hashes": 4572,
+        "unique_commits": 157
+      }
+    },
+    "pairwise": [
+      {
+        "split_pair": "train <-> val",
+        "sample_overlap": 0,
+        "hash_overlap": 0,
+        "commit_overlap": 0,
+        "status": "ZERO_LEAKAGE_PASS"
+      },
+      {
+        "split_pair": "train <-> test",
+        "sample_overlap": 0,
+        "hash_overlap": 0,
+        "commit_overlap": 0,
+        "status": "ZERO_LEAKAGE_PASS"
+      },
+      {
+        "split_pair": "val <-> test",
+        "sample_overlap": 0,
+        "hash_overlap": 0,
+        "commit_overlap": 0,
+        "status": "ZERO_LEAKAGE_PASS"
+      }
+    ]
+  },
+  "prevalence_shift_test_batches_default": [
+    {
+      "batch_id": 1,
+      "regime_name": "realistic_imbalanced",
+      "prevalence_band": "low",
+      "n_samples": 1444,
+      "n_pos": 39,
+      "n_neg": 1405,
+      "actual_prevalence": 0.027008,
+      "disjoint_from_prior_batches": true
+    },
+    {
+      "batch_id": 2,
+      "regime_name": "medium_shift",
+      "prevalence_band": "medium",
+      "n_samples": 260,
+      "n_pos": 39,
+      "n_neg": 221,
+      "actual_prevalence": 0.15,
+      "disjoint_from_prior_batches": true
+    },
+    {
+      "batch_id": 3,
+      "regime_name": "balanced_shift",
+      "prevalence_band": "high",
+      "n_samples": 85,
+      "n_pos": 41,
+      "n_neg": 44,
+      "actual_prevalence": 0.482353,
+      "disjoint_from_prior_batches": true
+    }
+  ],
+  "data_dictionary": [
+    {
+      "field": "sample_id",
+      "type": "string",
+      "description": "Unique canonical sample identifier (<variant>_<split>_<idx>)."
+    },
+    {
+      "field": "idx",
+      "type": "int64",
+      "description": "Original integer sample index from vul-llm-finetune JSONL."
+    },
+    {
+      "field": "variant_id",
+      "type": "string",
+      "description": "Dataset regime tag ('X1_with_P3' primary imbalanced or 'X1_without_P3' balanced P1+P2)."
+    },
+    {
+      "field": "split",
+      "type": "string",
+      "description": "Canonical partition ('train', 'val', or 'test'), commit-isolated and deduplicated."
+    },
+    {
+      "field": "label",
+      "type": "int32",
+      "description": "Binary target: 1 = vulnerable Java method (P1), 0 = fixed/non-vulnerable (P2/P3)."
+    },
+    {
+      "field": "status",
+      "type": "string",
+      "description": "Upstream annotation status ('VULNERABLE', 'FIXED', 'NOT_VULNERABLE')."
+    },
+    {
+      "field": "partition_code",
+      "type": "string",
+      "description": "Shestov et al. (2025) partition: P1 (vulnerable), P2 (fixed pair), P3 (other safe repo methods)."
+    },
+    {
+      "field": "cwe_id",
+      "type": "string",
+      "description": "Normalized MITRE CWE identifier (or 'CWE-UNMAPPED' for NVD-CWE-noinfo/Other)."
+    },
+    {
+      "field": "cwe_raw",
+      "type": "string",
+      "description": "Original CWE string from raw JSONL before normalization."
+    },
+    {
+      "field": "commit_id",
+      "type": "string",
+      "description": "Git commit SHA hash used as the zero-leakage group split boundary."
+    },
+    {
+      "field": "function_name",
+      "type": "string",
+      "description": "Java method name parsed from commit diff."
+    },
+    {
+      "field": "norm_body_hash",
+      "type": "string",
+      "description": "Whitespace-normalized SHA-256 hash of code_clean for cross-split deduplication."
+    },
+    {
+      "field": "body_hash",
+      "type": "string",
+      "description": "Upstream SHA-1 body_hash metadata from JSONL."
+    },
+    {
+      "field": "code_clean",
+      "type": "string",
+      "description": "Stripped Java method source body (>= 10 characters)."
+    },
+    {
+      "field": "code_length",
+      "type": "int32",
+      "description": "Character length of code_clean."
+    },
+    {
+      "field": "loc",
+      "type": "int32",
+      "description": "Line count of code_clean."
+    },
+    {
+      "field": "token_count",
+      "type": "int32",
+      "description": "Token count from upstream code_tokens list."
+    },
+    {
+      "field": "language",
+      "type": "string",
+      "description": "Programming language tag, standardized to 'Java'."
+    }
+  ],
+  "artifacts": {
+    "sqlite_warehouse": {
+      "path": "C:\\SHYNTAS\\KBTU Masters\\2nd year\\kbtu-anti\\endterm\\mood_midterm_repo\\ENDTERM\\outputs\\endterm_group9_warehouse.db",
+      "sha256": "d275c16ac3bb93f87a0dcba9466dd1e8f3cf119d6997c50f8e048f605d05f6ce",
+      "size_bytes": 26877952
+    },
+    "train_clean_csv": {
+      "path": "C:\\SHYNTAS\\KBTU Masters\\2nd year\\kbtu-anti\\endterm\\mood_midterm_repo\\ENDTERM\\outputs\\splits\\train_clean.csv",
+      "sha256": "7013ca3c54d8ef3de629e400065cd89bc0d3fb1a0b8c9d8a2b481395d2c4a435",
+      "size_bytes": 11853993
+    },
+    "val_clean_csv": {
+      "path": "C:\\SHYNTAS\\KBTU Masters\\2nd year\\kbtu-anti\\endterm\\mood_midterm_repo\\ENDTERM\\outputs\\splits\\val_clean.csv",
+      "sha256": "8b158454bbe1eee654f03745bc2d3a1fe2353df99ed7ff33154d06f4ef34e8e8",
+      "size_bytes": 4081336
+    },
+    "test_clean_csv": {
+      "path": "C:\\SHYNTAS\\KBTU Masters\\2nd year\\kbtu-anti\\endterm\\mood_midterm_repo\\ENDTERM\\outputs\\splits\\test_clean.csv",
+      "sha256": "2085fc94ff950591eabe4f8ac3b8630ecabad6053e79ba69309de00abf5fef31",
+      "size_bytes": 4479732
+    }
+  }
+}

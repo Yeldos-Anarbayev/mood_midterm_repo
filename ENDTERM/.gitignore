@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Override root outputs/ ignore for ENDTERM/outputs, tracking only lightweight JSON/CSV artifacts
+!outputs/
+outputs/*
+!outputs/*.json
+!outputs/endterm_batch_comparison.csv

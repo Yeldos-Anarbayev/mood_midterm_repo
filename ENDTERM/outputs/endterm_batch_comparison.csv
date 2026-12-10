@@ -1,0 +1,25 @@
+batch_id,regime_name,prevalence_band,policy,n_samples,n_positive,prevalence,threshold,accuracy,precision,recall,minority_recall,macro_f1,binary_f1,pr_auc,roc_auc,inference_latency_ms,tp,fp,fn,tn,decision_cost,cost_per_sample
+1,B1_low_baseline,low,"Corrected Baseline (Weighted LogReg, t=0.50)",925,25,0.027027,0.5,0.9405,0.2,0.4,0.4,0.6178,0.2667,0.1659,0.866,0.386,10,40,15,860,190.0,0.205405
+2,B2_high_surge_onset,high,"Corrected Baseline (Weighted LogReg, t=0.50)",52,24,0.461538,0.5,0.6346,0.7273,0.3333,0.3333,0.5909,0.4571,0.8108,0.8542,0.19,8,3,16,25,163.0,3.134615
+3,B3_high_sustained,high,"Corrected Baseline (Weighted LogReg, t=0.50)",52,24,0.461538,0.5,0.7115,0.8462,0.4583,0.4583,0.6854,0.5946,0.8859,0.9077,0.186,11,2,13,26,132.0,2.538462
+4,B4_medium_shift_onset,medium,"Corrected Baseline (Weighted LogReg, t=0.50)",153,23,0.150327,0.5,0.8562,0.5333,0.3478,0.3478,0.6695,0.4211,0.49,0.8254,0.203,8,7,15,123,157.0,1.026144
+5,B5_medium_sustained,medium,"Corrected Baseline (Weighted LogReg, t=0.50)",153,23,0.150327,0.5,0.8824,0.6316,0.5217,0.5217,0.7516,0.5714,0.5867,0.8819,0.212,12,7,11,123,117.0,0.764706
+ALL,aggregate_5_batches,mixed_shift,"Corrected Baseline (Weighted LogReg, t=0.50)",1335,119,0.089139,0.5,0.9034,0.4537,0.4118,0.4118,0.6895,0.4317,0.3951,0.8533,1.177,49,59,70,1157,759.0,0.568539
+1,B1_low_baseline,low,"New Method Alone (Weighted MLP, fixed t=0.50)",925,25,0.027027,0.5,0.8735,0.1462,0.76,0.76,0.5881,0.2452,0.1798,0.8691,1.546,19,111,6,789,171.0,0.184865
+2,B2_high_surge_onset,high,"New Method Alone (Weighted MLP, fixed t=0.50)",52,24,0.461538,0.5,0.8077,0.8182,0.75,0.75,0.8051,0.7826,0.8801,0.8929,0.883,18,4,6,24,64.0,1.230769
+3,B3_high_sustained,high,"New Method Alone (Weighted MLP, fixed t=0.50)",52,24,0.461538,0.5,0.8077,0.8889,0.6667,0.6667,0.8003,0.7619,0.9202,0.9226,0.63,16,2,8,26,82.0,1.576923
+4,B4_medium_shift_onset,medium,"New Method Alone (Weighted MLP, fixed t=0.50)",153,23,0.150327,0.5,0.817,0.4074,0.4783,0.4783,0.6653,0.44,0.3871,0.7699,1.204,11,16,12,114,136.0,0.888889
+5,B5_medium_sustained,medium,"New Method Alone (Weighted MLP, fixed t=0.50)",153,23,0.150327,0.5,0.8693,0.5517,0.6957,0.6957,0.7683,0.6154,0.5721,0.8873,0.903,16,13,7,117,83.0,0.542484
+ALL,aggregate_5_batches,mixed_shift,"New Method Alone (Weighted MLP, fixed t=0.50)",1335,119,0.089139,0.5,0.8614,0.354,0.6723,0.6723,0.6921,0.4638,0.3935,0.8554,5.166,80,146,39,1070,536.0,0.401498
+1,B1_low_baseline,low,"Static Cost-Sensitive (Weighted MLP, fixed t*_low)",925,25,0.027027,0.52,0.8854,0.1478,0.68,0.68,0.5904,0.2429,0.1798,0.8691,1.546,17,98,8,802,178.0,0.192432
+2,B2_high_surge_onset,high,"Static Cost-Sensitive (Weighted MLP, fixed t*_low)",52,24,0.461538,0.52,0.75,0.7895,0.625,0.625,0.7423,0.6977,0.8801,0.8929,0.883,15,4,9,24,94.0,1.807692
+3,B3_high_sustained,high,"Static Cost-Sensitive (Weighted MLP, fixed t*_low)",52,24,0.461538,0.52,0.7885,0.9333,0.5833,0.5833,0.7744,0.7179,0.9202,0.9226,0.63,14,1,10,27,101.0,1.942308
+4,B4_medium_shift_onset,medium,"Static Cost-Sensitive (Weighted MLP, fixed t*_low)",153,23,0.150327,0.52,0.8105,0.375,0.3913,0.3913,0.6355,0.383,0.3871,0.7699,1.204,9,15,14,115,155.0,1.013072
+5,B5_medium_sustained,medium,"Static Cost-Sensitive (Weighted MLP, fixed t*_low)",153,23,0.150327,0.52,0.8758,0.5769,0.6522,0.6522,0.7692,0.6122,0.5721,0.8873,0.903,15,11,8,119,91.0,0.594771
+ALL,aggregate_5_batches,mixed_shift,"Static Cost-Sensitive (Weighted MLP, fixed t*_low)",1335,119,0.089139,0.52,0.8667,0.3518,0.5882,0.5882,0.6823,0.4403,0.3935,0.8554,5.166,70,129,49,1087,619.0,0.46367
+1,B1_low_baseline,low,Adaptive Cost-Sensitive (Weighted MLP + MAPE-K),925,25,0.027027,0.52,0.8854,0.1478,0.68,0.68,0.5904,0.2429,0.1798,0.8691,1.551,17,98,8,802,178.0,0.192432
+2,B2_high_surge_onset,high,Adaptive Cost-Sensitive (Weighted MLP + MAPE-K),52,24,0.461538,0.52,0.75,0.7895,0.625,0.625,0.7423,0.6977,0.8801,0.8929,0.888,15,4,9,24,94.0,1.807692
+3,B3_high_sustained,high,Adaptive Cost-Sensitive (Weighted MLP + MAPE-K),52,24,0.461538,0.12,0.5962,0.5333,1.0,1.0,0.5478,0.6957,0.9202,0.9226,0.634,24,21,0,7,21.0,0.403846
+4,B4_medium_shift_onset,medium,Adaptive Cost-Sensitive (Weighted MLP + MAPE-K),153,23,0.150327,0.12,0.3333,0.184,1.0,1.0,0.3326,0.3108,0.3871,0.7699,1.208,23,102,0,28,102.0,0.666667
+5,B5_medium_sustained,medium,Adaptive Cost-Sensitive (Weighted MLP + MAPE-K),153,23,0.150327,0.21,0.6013,0.2738,1.0,1.0,0.5617,0.4299,0.5721,0.8873,0.907,23,61,0,69,61.0,0.398693
+ALL,aggregate_5_batches,mixed_shift,Adaptive Cost-Sensitive (Weighted MLP + MAPE-K),1335,119,0.089139,adaptive,0.773,0.2629,0.8571,0.8571,0.6311,0.4024,0.3935,0.8554,5.188,102,286,17,930,456.0,0.341573

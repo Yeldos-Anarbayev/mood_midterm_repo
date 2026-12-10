@@ -1,0 +1,135 @@
+{
+  "knowledge_config": {
+    "dataset_version": "vul-llm-finetune-v1.0-endterm-group9",
+    "manifest_sha256": "8b85fa4569be9df193e4cb751de2bd6d20e2bf070674a59f12b7f82992f8fb38",
+    "seed": 42,
+    "cost_specification": {
+      "C_FN": 10.0,
+      "C_FP": 1.0,
+      "justification": "Pre-test organizational risk calibration: a missed production Java vulnerability (False Negative) risks remote exploitation, emergency patching, and breach remediation (C_FN = 10.0 cost units), whereas a false alarm (False Positive) consumes ~10-15 minutes of developer security triage (C_FP = 1.0 cost unit; 10:1 asymmetry)."
+    },
+    "prevalence_bands": {
+      "low": {
+        "label": "Low (<= 0.10)",
+        "min_exclusive": -1.0,
+        "max_inclusive": 0.1,
+        "val_target_prev": null
+      },
+      "medium": {
+        "label": "Medium (0.10, 0.30]",
+        "min_exclusive": 0.1,
+        "max_inclusive": 0.3,
+        "val_target_prev": 0.15
+      },
+      "high": {
+        "label": "High (> 0.30)",
+        "min_exclusive": 0.3,
+        "max_inclusive": 1.01,
+        "val_target_prev": 0.46
+      }
+    },
+    "validation_lookup_thresholds": {
+      "low": 0.52,
+      "medium": 0.21,
+      "high": 0.12
+    },
+    "delayed_feedback_rule": "Current-batch labels are strictly withheld during inference. Monitor computes delayed_pi_hat ONLY from completed batch k-1."
+  },
+  "n_adaptation_events": 2,
+  "adaptation_events": [
+    {
+      "event_id": 1,
+      "batch_id_completed": 2,
+      "next_batch_id": 3,
+      "trigger": "Delayed verified prevalence from Batch 2 (B2_high_surge_onset) pi_hat=0.4615 crossed band boundary low -> high",
+      "previous_state": "band=low, threshold=0.52",
+      "action": "lookup_and_switch_threshold(band='high', t=0.12)",
+      "new_state": "band=high, threshold=0.12",
+      "outcome": "Applied t=0.12 for subsequent batches >= 3 (Batch 2 prior J=94.0)",
+      "delayed_pi_hat": 0.461538,
+      "previous_band": "low",
+      "new_band": "high",
+      "previous_threshold": 0.52,
+      "new_threshold": 0.12,
+      "timestamp_utc": "2026-12-10T15:41:49.331314+00:00"
+    },
+    {
+      "event_id": 2,
+      "batch_id_completed": 4,
+      "next_batch_id": 5,
+      "trigger": "Delayed verified prevalence from Batch 4 (B4_medium_shift_onset) pi_hat=0.1503 crossed band boundary high -> medium",
+      "previous_state": "band=high, threshold=0.12",
+      "action": "lookup_and_switch_threshold(band='medium', t=0.21)",
+      "new_state": "band=medium, threshold=0.21",
+      "outcome": "Applied t=0.21 for subsequent batches >= 5 (Batch 4 prior J=102.0)",
+      "delayed_pi_hat": 0.150327,
+      "previous_band": "high",
+      "new_band": "medium",
+      "previous_threshold": 0.12,
+      "new_threshold": 0.21,
+      "timestamp_utc": "2026-12-10T15:41:49.685683+00:00"
+    }
+  ],
+  "batch_monitor_history": [
+    {
+      "completed_batch_id": 1,
+      "completed_batch_name": "B1_low_baseline",
+      "delayed_pi_hat": 0.027027,
+      "detected_band": "low",
+      "previous_band": "low",
+      "previous_threshold": 0.52,
+      "band_shift_detected": false,
+      "action": "no_change",
+      "new_band": "low",
+      "new_threshold": 0.52
+    },
+    {
+      "completed_batch_id": 2,
+      "completed_batch_name": "B2_high_surge_onset",
+      "delayed_pi_hat": 0.461538,
+      "detected_band": "high",
+      "previous_band": "low",
+      "previous_threshold": 0.52,
+      "band_shift_detected": true,
+      "action": "lookup_and_switch_threshold(band='high', t=0.12)",
+      "new_band": "high",
+      "new_threshold": 0.12
+    },
+    {
+      "completed_batch_id": 3,
+      "completed_batch_name": "B3_high_sustained",
+      "delayed_pi_hat": 0.461538,
+      "detected_band": "high",
+      "previous_band": "high",
+      "previous_threshold": 0.12,
+      "band_shift_detected": false,
+      "action": "no_change",
+      "new_band": "high",
+      "new_threshold": 0.12
+    },
+    {
+      "completed_batch_id": 4,
+      "completed_batch_name": "B4_medium_shift_onset",
+      "delayed_pi_hat": 0.150327,
+      "detected_band": "medium",
+      "previous_band": "high",
+      "previous_threshold": 0.12,
+      "band_shift_detected": true,
+      "action": "lookup_and_switch_threshold(band='medium', t=0.21)",
+      "new_band": "medium",
+      "new_threshold": 0.21
+    },
+    {
+      "completed_batch_id": 5,
+      "completed_batch_name": "B5_medium_sustained",
+      "delayed_pi_hat": 0.150327,
+      "detected_band": "medium",
+      "previous_band": "medium",
+      "previous_threshold": 0.21,
+      "band_shift_detected": false,
+      "action": "no_change",
+      "new_band": "medium",
+      "new_threshold": 0.21
+    }
+  ]
+}
